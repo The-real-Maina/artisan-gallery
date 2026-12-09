@@ -70,7 +70,7 @@ function toBase64(bytes) {
 
 async function hashPassword(password, salt) {
   if (!crypto.subtle) {
-    throw new Error('Password hashing is unavailable in this browser. Open the site through HTTPS or localhost.');
+    throw new Error('Password hashing is unavailable in this browser. Open the site in a secure context, such as HTTPS.');
   }
 
   const key = await crypto.subtle.importKey(

@@ -56,4 +56,4 @@ New starter artworks are added once to existing browser-saved catalogues without
 Open `data.js` and add an object to `ARTWORKS`. If the artist is new, add them to `ARTISTS` first. Every page updates automatically.
 
 ## Run locally
-Open `index.html` in your browser.
+Open `index.html` directly in your browser. This runs the static frontend without starting a local web server or backend. Browser restrictions may limit some features when opening a local file.
