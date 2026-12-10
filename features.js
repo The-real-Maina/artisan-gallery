@@ -723,6 +723,60 @@ function setupExhibitionReminders() {
   });
 }
 
+function setupExhibitionPrinting() {
+  const button = document.getElementById('printExhibitionSchedule');
+  const body = document.getElementById('exhibitionBody');
+  const search = document.getElementById('exhibitionSearch');
+  const monthInput = document.getElementById('calendarMonth');
+  if (!button || !body || !search || !monthInput) return;
+
+  button.addEventListener('click', () => {
+    const query = search.value.trim().toLowerCase();
+    const month = monthInput.value;
+    const exhibitions = getGalleryExhibitions().filter(ex => {
+      const monthMatches = !month || ex.start.slice(0, 7) === month || ex.end.slice(0, 7) === month ||
+        (ex.start < `${month}-01` && ex.end >= `${month}-01`);
+      const queryMatches = !query ||
+        `${ex.name} ${getArtistName(ex.artistKey)} ${ex.location}`.toLowerCase().includes(query);
+      return monthMatches && queryMatches;
+    });
+
+    let printContent = document.getElementById('printExhibitionContent');
+    if (!printContent) {
+      printContent = document.createElement('section');
+      printContent.id = 'printExhibitionContent';
+      printContent.className = 'print-exhibition-content';
+      document.body.appendChild(printContent);
+    }
+
+    const monthLabel = monthInput.value
+      ? new Date(`${monthInput.value}-01T00:00:00`).toLocaleDateString('en', { month: 'long', year: 'numeric' })
+      : 'All months';
+    printContent.innerHTML = `
+      <h1>Artisan Gallery — Exhibition Schedule</h1>
+      <p>${escapeHtml(monthLabel)}${query ? ` · Search: ${escapeHtml(search.value.trim())}` : ''}</p>
+      ${exhibitions.length ? `<table>
+        <thead><tr><th>Exhibition</th><th>Artist</th><th>Dates</th><th>Location</th><th>Status</th></tr></thead>
+        <tbody>${exhibitions.map(ex => {
+          const status = exhibitionStatus(ex);
+          return `<tr>
+            <td>${escapeHtml(ex.name)}</td>
+            <td>${escapeHtml(getArtistName(ex.artistKey))}</td>
+            <td>${escapeHtml(shortDate(ex.start))} to ${escapeHtml(shortDate(ex.end))}</td>
+            <td>${escapeHtml(ex.location)}</td>
+            <td>${escapeHtml(status.label)}</td>
+          </tr>`;
+        }).join('')}</tbody>
+      </table>` : '<p>No exhibitions match the current filters.</p>'}`;
+
+    document.body.classList.add('print-exhibition-mode');
+    window.addEventListener('afterprint', () => {
+      document.body.classList.remove('print-exhibition-mode');
+    }, { once: true });
+    window.print();
+  });
+}
+
 function setupAccessibilityTools() {
   if (document.getElementById('accessibilityTools')) return;
   const panel = document.createElement('aside');
@@ -787,6 +841,7 @@ function setupEnhancedFeatures() {
   setupFollowButtons();
   setupArtworkExtras();
   setupExhibitionReminders();
+  setupExhibitionPrinting();
   setupRecentArtworks();
   setupHomeShowcases();
   setupStyleQuiz();

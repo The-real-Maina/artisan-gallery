@@ -27,6 +27,7 @@ A multi-page art gallery website built with HTML, CSS, and vanilla JavaScript. N
 - QR artwork labels, dimension visualizer, artwork-history timeline, and printable collection catalogue
 - Calendar downloads for exhibitions, locally stored feedback and private artwork notes
 - Gallery-wall planner, favourites import/export, fullscreen slideshow, and medium filtering
+- Printable, filtered exhibition schedules for selected calendar months or searches
 - Expanded artist roster featuring painting, photography, sculpture, ceramics, textiles, printmaking, ink, and digital illustration
 
 ## Pages
